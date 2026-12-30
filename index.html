@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Nowshin Nower Rede | From Itachi</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for a romantic look -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="hearts"></div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <p class="subtitle">A special place just for you</p>
+            <h1 class="main-title">Nowshin Nower Rede</h1>
+            <p class="tagline">Every love story is beautiful, but ours is my favourite.</p>
+            <div class="couple-badge">Itachi ❤️ Nowshin</div>
+            <a href="#letter" class="btn">Read My Note</a>
+        </div>
+        <div class="hero-image-wrapper">
+            <div class="image-frame">
+                <!-- Put her main photo in images/hero.jpeg -->
+                <img src="images/hero.jpeg" alt="Nowshin Nower Rede">
+            </div>
+        </div>
+    </header>
+
+    <!-- Love Letter Section -->
+    <section id="letter" class="section letter-section">
+        <div class="container">
+            <h2 class="section-title">Dear Nowshin,</h2>
+            <div class="letter-card">
+                <p>
+                    I just wanted to take a moment to remind you how insanely special you are to me. 
+                    From the way you smile to the little things you do, you make my ordinary days feel magical.
+                </p>
+                <p>
+                    I don't need a special occasion to tell you that you're the best part of my life. 
+                    Thank you for being you, for being mine, and for making me the happiest person around.
+                </p>
+                <p class="signature">— Always yours, <span>Itachi</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="section gallery-section">
+        <div class="container">
+            <h2 class="section-title">My Favourite Views</h2>
+            <p class="section-subtitle">Because one photo of you is never enough</p>
+            <div class="gallery-grid">
+                <div class="photo-card">
+                    <!-- Put photo 1 in images/photo1.jpeg -->
+                    <img src="images/photo1.jpeg" alt="Nowshin Memory 1">
+                    <div class="caption">That smile ✨</div>
+                </div>
+                <div class="photo-card">
+                    <!-- Put photo 2 in images/photo2.jpeg -->
+                    <img src="images/photo2.jpeg" alt="Nowshin Memory 2">
+                    <div class="caption">Absolute perfection 🌸</div>
+                </div>
+                <div class="photo-card">
+                    <!-- Put photo 3 in images/photo3.jpeg -->
+                    <img src="images/photo3.jpeg" alt="Nowshin Memory 3">
+                    <div class="caption">My forever favourite 💖</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reasons Why Section -->
+    <section class="section reasons-section">
+        <div class="container">
+            <h2 class="section-title">Why I Adore You</h2>
+            <div class="reasons-grid">
+                <div class="reason-box">
+                    <span class="emoji">✨</span>
+                    <h3>Your Smile</h3>
+                    <p>It literally brightens up my worst days in a second.</p>
+                </div>
+                <div class="reason-box">
+                    <span class="emoji">🤍</span>
+                    <h3>Your Kindness</h3>
+                    <p>The way you care about people makes my heart melt.</p>
+                </div>
+                <div class="reason-box">
+                    <span class="emoji">🌙</span>
+                    <h3>Your Vibe</h3>
+                    <p>Talking to you feels like coming home after a long day.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cute Interactive Date Question -->
+    <section class="section date-ask">
+        <div class="container">
+            <div class="ask-card">
+                <h2 class="section-title">One Last Question...</h2>
+                <p>Will you go on a cute date with me soon, Nowshin? 🥺</p>
+                <div class="buttons">
+                    <button class="btn yes-btn" onclick="sayYes()">Yes, of course! ❤️</button>
+                    <button class="btn no-btn" id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">No</button>
+                </div>
+                <p id="response-msg" class="response-msg"></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Made with all my heart by <strong>Itachi</strong> for <strong>Nowshin Nower Rede</strong></p>
+    </footer>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            heart.style.fontSize = Math.random() * 15 + 10 + 'px';
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 7000);
+        }
+        setInterval(createHeart, 600);
+
+        // Playful "No" button dodge
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * 160 - 80;
+            const y = Math.random() * 100 - 50;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // "Yes" button message
+        function sayYes() {
+            const msg = document.getElementById('response-msg');
+            msg.innerHTML = "Yay! It's a date then! I'm the luckiest guy ever ❤️ — Itachi";
+            msg.style.display = 'block';
+            document.getElementById('noBtn').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
